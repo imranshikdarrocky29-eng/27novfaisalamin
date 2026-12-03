@@ -5,7 +5,8 @@ import {
   PatientHistoryRecord, 
   SecureMessage, 
   Chamber,
-  AppointmentStatus 
+  AppointmentStatus,
+  ConsultationType
 } from '../types';
 import { 
   CHAMBERS, 
@@ -19,8 +20,10 @@ import { recordAuditLog } from '../utils/security';
 interface AppContextType {
   role: UserRole;
   setRole: (role: UserRole) => void;
-  activeView: 'portfolio' | 'dashboard' | 'guides' | 'booking';
-  setActiveView: (view: 'portfolio' | 'dashboard' | 'guides' | 'booking') => void;
+  activeView: 'portfolio' | 'dashboard' | 'guides' | 'booking' | 'service_detail';
+  setActiveView: (view: 'portfolio' | 'dashboard' | 'guides' | 'booking' | 'service_detail') => void;
+  selectedServiceId: string | null;
+  openServiceDetail: (serviceId: string) => void;
   dashboardTab: 'queue' | 'patient_history' | 'messages' | 'schedule' | 'audit';
   setDashboardTab: (tab: 'queue' | 'patient_history' | 'messages' | 'schedule' | 'audit') => void;
   chambers: Chamber[];
@@ -39,9 +42,12 @@ interface AppContextType {
   setLatestNotificationEmail: (apt: Appointment | null) => void;
   showBookingModal: boolean;
   setShowBookingModal: (show: boolean) => void;
+  preselectedConsultationType: ConsultationType;
+  preselectedComplaint: string;
+  openBookingForTreatment: (type: ConsultationType, treatmentTitle?: string) => void;
   showRoleModal: boolean;
   setShowRoleModal: (show: boolean) => void;
-  isHipaaVerified: boolean;
+  isPortalVerified: boolean;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -64,8 +70,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
 
-  const [activeView, setActiveView] = useState<'portfolio' | 'dashboard' | 'guides' | 'booking'>('portfolio');
+  const [activeView, setActiveView] = useState<'portfolio' | 'dashboard' | 'guides' | 'booking' | 'service_detail'>('portfolio');
+  const [selectedServiceId, setSelectedServiceId] = useState<string | null>(null);
   const [dashboardTab, setDashboardTab] = useState<'queue' | 'patient_history' | 'messages' | 'schedule' | 'audit'>('queue');
+
+  const openServiceDetail = (serviceId: string) => {
+    setSelectedServiceId(serviceId);
+    setActiveView('service_detail');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const [chambers] = useState<Chamber[]>(CHAMBERS);
 
   const [patients, setPatients] = useState<PatientHistoryRecord[]>(() => {
@@ -106,8 +119,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [selectedPatientForReview, setSelectedPatientForReview] = useState<PatientHistoryRecord | null>(null);
   const [latestNotificationEmail, setLatestNotificationEmail] = useState<Appointment | null>(null);
   const [showBookingModal, setShowBookingModal] = useState<boolean>(false);
+  const [preselectedConsultationType, setPreselectedConsultationType] = useState<ConsultationType>('spine_consultation');
+  const [preselectedComplaint, setPreselectedComplaint] = useState<string>('');
   const [showRoleModal, setShowRoleModal] = useState<boolean>(false);
-  const isHipaaVerified = true;
+  const isPortalVerified = true;
+
+  const openBookingForTreatment = (type: ConsultationType, treatmentTitle?: string) => {
+    setPreselectedConsultationType(type);
+    setPreselectedComplaint(treatmentTitle ? `Consultation for: ${treatmentTitle}` : '');
+    setShowBookingModal(true);
+  };
 
   // Persist state updates
   useEffect(() => {
@@ -210,7 +231,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     setAppointments(prev => [newAppointment, ...prev]);
-    setLatestNotificationEmail(newAppointment);
 
     // Audit log
     recordAuditLog(
@@ -318,6 +338,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setRole,
         activeView,
         setActiveView,
+        selectedServiceId,
+        openServiceDetail,
         dashboardTab,
         setDashboardTab,
         chambers,
@@ -336,9 +358,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setLatestNotificationEmail,
         showBookingModal,
         setShowBookingModal,
+        preselectedConsultationType,
+        preselectedComplaint,
+        openBookingForTreatment,
         showRoleModal,
         setShowRoleModal,
-        isHipaaVerified
+        isPortalVerified
       }}
     >
       {children}

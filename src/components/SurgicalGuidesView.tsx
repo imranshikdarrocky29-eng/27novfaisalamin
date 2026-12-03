@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { SURGICAL_GUIDES } from '../data/initialData';
+import { CLINICAL_IMAGES } from '../data/treatmentImages';
 import { SurgicalGuide } from '../types';
 import { 
   HeartPulse, 
@@ -39,8 +40,19 @@ export const SurgicalGuidesView: React.FC = () => {
   };
 
   return (
-    <div className="py-10 bg-slate-50 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8">
+    <div className="relative py-10 overflow-hidden min-h-screen">
+      {/* Full-bleed Rehabilitation & Pain Care Photographic Background */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <img
+          src={CLINICAL_IMAGES.painPhysio}
+          alt="Post-Op Care & Physiotherapy Background"
+          className="w-full h-full object-cover object-center"
+          referrerPolicy="no-referrer"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-sky-100/84 via-teal-100/78 to-emerald-100/84" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
         {/* Top Breadcrumb & Navigation */}
         <div className="flex items-center justify-between gap-4 mb-8">
           <button

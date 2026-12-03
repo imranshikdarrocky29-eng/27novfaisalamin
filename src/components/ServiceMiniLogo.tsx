@@ -1,4 +1,5 @@
 import React from 'react';
+import { MINI_CLINICAL_IMAGES } from '../data/treatmentImages';
 
 export type ServiceType = 
   | 'spine' 
@@ -243,81 +244,116 @@ export const ServiceMiniLogo: React.FC<ServiceMiniLogoProps> = ({
  * High-profile horizontal mini logos banner
  */
 export const ServicesMiniLogosBar: React.FC<{ onSelectService?: (type: string) => void }> = ({ onSelectService }) => {
-  const services: { type: ServiceType; label: string; sub: string; cert: string }[] = [
+  const services: {
+    type: ServiceType;
+    label: string;
+    sub: string;
+    cert: string;
+    ringColor: string;
+    hoverBg: string;
+    certColor: string;
+  }[] = [
     {
       type: 'spine',
       label: 'Spine Surgery',
       sub: 'MIS-TLIF & Decompression',
-      cert: 'Swiss Spine Diploma & AO Spine'
+      cert: 'Swiss Spine Diploma & AO Spine',
+      ringColor: 'border-sky-200 hover:border-sky-400',
+      hoverBg: 'from-sky-50/70 to-white hover:from-sky-100/80',
+      certColor: 'text-sky-700'
     },
     {
       type: 'trauma',
       label: 'Trauma & Fractures',
       sub: 'Biologic Fixation (MIPO)',
-      cert: 'AO Trauma (Switzerland & India)'
+      cert: 'AO Trauma (Switzerland & India)',
+      ringColor: 'border-rose-200 hover:border-rose-400',
+      hoverBg: 'from-rose-50/70 to-white hover:from-rose-100/80',
+      certColor: 'text-rose-700'
     },
     {
       type: 'arthroscopy',
       label: 'Arthroscopy & Sports',
       sub: 'ACL & Knee Restoration',
-      cert: 'Ganga Hospital & PICASI-APKS'
+      cert: 'Ganga Hospital & PICASI-APKS',
+      ringColor: 'border-indigo-200 hover:border-indigo-400',
+      hoverBg: 'from-indigo-50/70 to-white hover:from-indigo-100/80',
+      certColor: 'text-indigo-700'
     },
     {
       type: 'joint',
       label: 'Joint Arthroplasty',
       sub: 'Total Knee & Hip Replacements',
-      cert: 'IBMP Arthroplasty Fellowship'
+      cert: 'IBMP Arthroplasty Fellowship',
+      ringColor: 'border-teal-200 hover:border-teal-400',
+      hoverBg: 'from-teal-50/70 to-white hover:from-teal-100/80',
+      certColor: 'text-teal-700'
     },
     {
       type: 'pain',
       label: 'Pain Management',
       sub: 'Targeted Spine Interventions',
-      cert: 'Spine Intervention Fellowship'
+      cert: 'Spine Intervention Fellowship',
+      ringColor: 'border-amber-200 hover:border-amber-400',
+      hoverBg: 'from-amber-50/70 to-white hover:from-amber-100/80',
+      certColor: 'text-amber-700'
     },
     {
       type: 'rehab',
       label: 'Post-Op Protocols',
       sub: 'Step-by-Step Recovery Guides',
-      cert: 'NITOR Surgical Care Standard'
+      cert: 'NITOR Surgical Care Standard',
+      ringColor: 'border-emerald-200 hover:border-emerald-400',
+      hoverBg: 'from-emerald-50/70 to-white hover:from-emerald-100/80',
+      certColor: 'text-emerald-700'
     }
   ];
 
   return (
-    <div className="w-full bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-3 border-b border-slate-100 gap-2">
-        <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-900">
-            Specialized Surgical Services &amp; Verified Mini Logos
-          </span>
-        </div>
+    <div className="w-full bg-white/95 rounded-2xl border border-teal-100 p-4 sm:p-5 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-slate-100 gap-2">
+        <span className="text-xs sm:text-sm font-extrabold tracking-wide text-teal-800">
+          Specialized Surgical Departments &amp; Treatments
+        </span>
         <span className="text-[11px] text-slate-500 font-medium">
-          Official Clinical Disciplines of Assistant Professor Dr. Faisal Amin Ahmed
+          Official Clinical Disciplines · Assistant Professor Dr. Faisal Amin Ahmed
         </span>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {services.map((srv) => (
-          <div
+          <button
+            type="button"
             key={srv.type}
             onClick={() => onSelectService && onSelectService(srv.type)}
-            className={`p-3 rounded-xl bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-sky-300 hover:shadow-xs transition-all flex flex-col items-start gap-2.5 ${
-              onSelectService ? 'cursor-pointer' : ''
-            }`}
+            className={`group text-left p-2.5 sm:p-3 rounded-xl bg-gradient-to-b ${srv.hoverBg} border ${srv.ringColor} hover:shadow-sm transition-all flex flex-col items-start gap-2.5 cursor-pointer`}
           >
-            <ServiceMiniLogo type={srv.type} size="md" />
-            <div>
-              <div className="text-xs font-bold text-slate-900 leading-tight">
+            {/* Small Real Clinical Treatment Thumbnail Photo + Mini Emblem */}
+            <div className="relative w-full h-24 sm:h-28 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/70 shrink-0">
+              <img
+                src={MINI_CLINICAL_IMAGES[srv.type]}
+                alt={`${srv.label} - ${srv.sub}`}
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                referrerPolicy="no-referrer"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-1.5 right-1.5 shadow-sm">
+                <ServiceMiniLogo type={srv.type} size="sm" />
+              </div>
+            </div>
+
+            <div className="w-full">
+              <div className="text-xs font-extrabold text-slate-900 leading-tight">
                 {srv.label}
               </div>
               <div className="text-[11px] text-slate-600 mt-0.5 leading-snug">
                 {srv.sub}
               </div>
-              <div className="text-[10px] text-sky-700 font-semibold mt-1 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-100 inline-block">
+              <div className={`text-[10px] ${srv.certColor} font-bold mt-1 leading-snug`}>
                 {srv.cert}
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </div>

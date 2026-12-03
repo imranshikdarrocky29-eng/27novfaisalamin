@@ -1,6 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { DOCTOR_INFO } from '../../data/initialData';
+import { CLINICAL_IMAGES } from '../../data/treatmentImages';
 import { 
   Calendar, 
   Users, 
@@ -41,8 +42,19 @@ export const DashboardLayout: React.FC = () => {
   const roleInfo = getRoleDisplay();
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6">
+    <div className="relative min-h-screen overflow-hidden py-8">
+      {/* Full-bleed Clinical Spine & Diagnostics Photographic Background */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <img
+          src={CLINICAL_IMAGES.spine}
+          alt="Orthopedic Clinical Portal Background"
+          className="w-full h-full object-cover object-center"
+          referrerPolicy="no-referrer"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-cyan-100/84 via-sky-100/80 to-teal-100/84" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6 relative z-10">
         {/* Top Breadcrumb & User Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs">
           <div className="flex items-center gap-3">

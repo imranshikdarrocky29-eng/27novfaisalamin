@@ -12,6 +12,7 @@ import { AboutSection } from './components/AboutSection';
 import { CaseStudiesSection } from './components/CaseStudiesSection';
 import { ChambersSection } from './components/ChambersSection';
 import { SurgicalGuidesView } from './components/SurgicalGuidesView';
+import { ServiceDetailView } from './components/ServiceDetailView';
 import { DashboardLayout } from './components/Dashboard/DashboardLayout';
 import { BookingModal } from './components/BookingModal';
 import { EmailNotificationModal } from './components/EmailNotificationModal';
@@ -23,7 +24,7 @@ const MainContent: React.FC = () => {
   const { activeView } = useApp();
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-sky-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-teal-100 via-sky-100 to-emerald-100 text-slate-900 font-sans selection:bg-sky-500 selection:text-white">
       <Navbar />
 
       <main className="flex-1">
@@ -36,6 +37,8 @@ const MainContent: React.FC = () => {
             <ChambersSection />
           </>
         )}
+
+        {activeView === 'service_detail' && <ServiceDetailView />}
 
         {activeView === 'guides' && <SurgicalGuidesView />}
 

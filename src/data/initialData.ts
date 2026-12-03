@@ -16,8 +16,8 @@ export const DOCTOR_INFO = {
   spineSurgeries: 1950,
   traumaCases: 2550,
   satisfactionRate: 99.4,
-  bmdcRegNumber: 'A-49281',
-  contactEmail: 'dr.faisal.ortho@drfaisalaminahmed.org',
+  bmdcRegNumber: 'A-48557',
+  contactEmail: 'dr.faisalamin2025@gmail.com',
   emergencyTraumaHotline: '+880 1712-530515',
   // Verified real doctor photos
   chamberLhlPhoto: '/assets/aistudio/dr_raisal_amin_ahmed_431ca5cd.jfif',

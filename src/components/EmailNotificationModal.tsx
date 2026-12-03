@@ -44,20 +44,20 @@ export const EmailNotificationModal: React.FC = () => {
 
         {/* Email Metadata */}
         <div className="bg-slate-50/80 px-6 py-3 border-b border-slate-200 text-xs text-slate-600 space-y-1">
-          <div><strong className="text-slate-800">From:</strong> {DOCTOR_INFO.name} &lt;noreply@drfoysolspine.org&gt;</div>
-          <div><strong className="text-slate-800">To:</strong> {latestNotificationEmail.patientName} &lt;{latestNotificationEmail.patientEmail}&gt;</div>
+          <div><strong className="text-slate-800">Doctor Chamber Desk:</strong> {DOCTOR_INFO.name} &lt;{DOCTOR_INFO.contactEmail}&gt;</div>
+          <div><strong className="text-slate-800">Patient Copy To:</strong> {latestNotificationEmail.patientName} &lt;{latestNotificationEmail.patientEmail}&gt;</div>
           <div><strong className="text-slate-800">Subject:</strong> Consultation Confirmed (Ref: {latestNotificationEmail.referenceCode}) - {latestNotificationEmail.date} at {latestNotificationEmail.timeSlot}</div>
         </div>
 
         {/* Email Body Content */}
         <div className="p-6 overflow-y-auto space-y-6 text-slate-800 text-xs sm:text-sm">
           {/* Clinic Letterhead */}
-          <div className="border-b-2 border-sky-800 pb-4 flex items-start justify-between">
+          <div className="border-b-2 border-teal-700 pb-4 flex items-start justify-between">
             <div>
               <div className="text-base sm:text-lg font-extrabold text-slate-900">
                 {DOCTOR_INFO.name}
               </div>
-              <div className="text-xs font-semibold text-sky-800">
+              <div className="text-xs font-semibold text-teal-800">
                 {DOCTOR_INFO.specialty}
               </div>
               <div className="text-[11px] text-slate-500">
